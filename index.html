@@ -377,6 +377,173 @@ nav .nav-inner {
   padding: 8px;
 }
 #custom-box label.qty[hidden] { display: none; }
+/* Phones: three posters and videos per row */
+@media (max-width: 700px) {
+  .project-grid,
+  .video-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+
+  .project div { padding: 6px; }
+
+  .project h3,
+  .video-row h3 {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Hide descriptions to keep things neat */
+  .project p,
+  .video-row p { display: none; }
+
+  .video-row video {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 6px;
+  }
+}
+/* Packages side by side */
+.plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Smaller text and spacing on phones */
+@media (max-width: 700px) {
+  .plans { gap: 8px; }
+  .plan { padding: 22px 6px 10px; }
+  .plan h3 { font-size: 0.75rem; }
+  .amount { font-size: 1rem; margin: 6px 0 10px; }
+  .amount small { display: block; font-size: 0.65rem; }
+  .plan ul { font-size: 0.65rem; line-height: 1.5; margin-bottom: 12px; }
+  .plan li { margin-bottom: 4px; }
+  .plan li::before { margin-right: 3px; }
+  .plan a { padding: 8px 2px; font-size: 0.7rem; }
+  .badge { font-size: 0.5rem; padding: 2px 6px; }
+}
+/* Space between the ticked text and the card edges */
+.plan ul {
+  padding: 0 14px;
+}
+
+.plan li {
+  padding-left: 16px;
+  text-indent: -16px; /* wrapped lines align with the text, not the tick */
+}
+
+.plan li::before {
+  display: inline-block;
+  width: 16px;
+  margin-right: 0;
+  text-indent: 0;
+}
+
+/* Slightly less space on very small phones */
+@media (max-width: 420px) {
+  .plan ul { padding: 0 4px; }
+}
+/* Smaller custom quote button */
+#packages .btn {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+/* Compact service cards on phones */
+@media (max-width: 700px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .service { padding: 12px 10px; }
+
+  .service h3 {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .service p {
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+}
+/* Show poster and video descriptions on phones */
+@media (max-width: 700px) {
+  .project p,
+  .video-row p {
+    display: block;
+    font-size: 0.65rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .project h3,
+  .video-row h3 {
+    margin-bottom: 4px;
+  }
+}
+#viewer button.order-similar {
+  position: fixed;
+  top: auto;
+left: auto;
+bottom: 20px;
+right: 16px;
+  width: auto;
+  height: auto;
+  padding: 10px 18px;
+  border: 1px solid #e36b8c;
+  border-radius: 10px;
+  background: #800020;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+#lightbox { margin: auto; width: min(560px, 94vw); max-height: 94vh; padding: 0; background: #17141a; color: #fff; border: 1px solid #633044; border-radius: 16px; }
+#lightbox::backdrop { background: rgba(0,0,0,.85); }
+.lb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #333038; }
+.lb-head small { color: #e36b8c; font-size: .65rem; font-weight: bold; }
+.lb-actions { display: flex; align-items: center; gap: 8px; }
+.lb-actions button { border: 0; border-radius: 10px; color: #fff; font-weight: bold; cursor: pointer; }
+.lb-actions .order-similar { padding: 8px 14px; white-space: nowrap; background: linear-gradient(90deg, #800020, #d34a72); }
+.lb-actions .close { width: 34px; height: 34px; font-size: 20px; background: #333038; }
+.lb-frame { position: relative; margin: 18px; padding: 8px; background: #101014; border: 1px solid #333038; border-radius: 12px; }
+.lb-frame img { width: 100%; height: 62vh; object-fit: contain; touch-action: pan-y pinch-zoom; }
+.lb-frame button { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #e36b8c; border-radius: 50%; background: rgba(128,0,32,.85); cursor: pointer; }
+.lb-frame .prev { left: 10px; }
+.lb-frame .next { right: 10px; }
+.lb-frame svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.5; pointer-events: none; }
+#lb-tools { padding: 0 18px 16px; font-size: .85rem; color: #bcb8bc; }
+html.light #lightbox { background: #fff; color: #1c1b1f; }
+.lb-foot { justify-content: space-between; padding: 0 18px 16px; }
+#lightbox #lb-tools { padding: 0; }
+#toTop {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #a3133f, #5c0017);
+  border: 1px solid #e36b8c;
+  box-shadow: 0 6px 18px rgba(128, 0, 32, .55);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .3s, transform .3s, box-shadow .3s, visibility .3s;
+}
+#toTop.show { opacity: 1; transform: translateY(0); }
+#toTop.show:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(227, 107, 140, .55);
+}
+#toTop svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 </style>
 </head>
 <body>
@@ -447,6 +614,7 @@ nav .nav-inner {
   <div class="container">
     <h2>My Project Gallery</h2>
     <div class="project-grid">
+      <article class="card project"><img src="brand.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Creative designs and visual stories by Liberty Creations.</p></div></article>
       <article class="card project"><img src="Project 1.webp" alt="School promotional poster" loading="lazy"><div><h3>School Promotional Poster</h3><p>Attract prospective learners through impactful visual storytelling.</p></div></article>
       <article class="card project"><img src="WEDDING001.webp" alt="Wedding design" loading="lazy"><div><h3>Wedding Designs</h3><p>Elegant wedding designs crafted to celebrate love and create lasting memories.</p></div></article>
       <article class="card project"><img src="Mixed by tesh sounds 1.webp" alt="Brand design" loading="lazy"><div><h3>Creative Brand Designs</h3><p>Creative brand identities designed to communicate purpose.</p></div></article>
@@ -454,7 +622,7 @@ nav .nav-inner {
       <article class="card project"><img src="Dcn Thumbnail.png" alt="Thumbnail" loading="lazy"><div><h3>Thumbnails</h3><p>Eye-catching thumbnails designed to capture attention.</p></div></article>
       <article class="card project"><img src="Project 9.webp" alt="Christmas graphic designs" loading="lazy"><div><h3>Festive Creations</h3><p>Bring celebrations to life through vibrant and engaging visuals.</p></div></article>
       <article class="card project"><img src="Project 3.webp" alt="School promotion poster" loading="lazy"><div><h3>School Promotion</h3><p>A poster to promote and advertise your school.</p></div></article>
-      <article class="card project"><img src="Project 7.webp" alt="Church event poster" loading="lazy"><div><h3>Event Poster</h3><p>Poster design for an event.</p></div></article>
+      <article class="card project"><img src="Project 7.webp" alt="Church event poster" loading="lazy"><div><h3>Curch activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
       <article class="card project"><img src="Thumbnail.png" alt="Event poster" loading="lazy"><div><h3>Event Poster</h3><p>Poster design for an event.</p></div></article>
       <article class="card project"><img src="Thanyou for joining us_.jpg" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
     </div>
@@ -464,6 +632,7 @@ nav .nav-inner {
       <div><video src="video 1.mp4" controls playsinline preload="metadata"></video><h3>School Promotional Video</h3><p class="muted">Dynamic promotional videos that bring a school's identity, activities, and achievements to life.</p></div>
       <div><video src="VIDEO 2.mp4" controls playsinline preload="metadata"></video><h3>Short Reels</h3><p class="muted">Short reels for advertisements.</p></div>
       <div><video src="VIDEO 3.mp4" controls playsinline preload="metadata"></video><h3>School Reels</h3><p class="muted">Capture memorable moments, showcase school activities, and bring the learning experience to life through dynamic visual storytelling.</p></div>
+      <div><video src="Xmas motion graphics.mp4" controls playsinline preload="metadata"></video><h3>Motion Graphic</h3><p class="muted">Animated designs that bring your message to life.</p></div>
     </div>
   </div>
 </section>
@@ -490,7 +659,7 @@ nav .nav-inner {
       </div>
     </div>
     <p style="margin-top: 30px; text-align: center;">Need something else?
-      <a class="btn" href="https://wa.me/254742976177?text=Hello%20Armstrong!%20I%27d%20like%20a%20custom%20quote." target="_blank" rel="noopener noreferrer">Ask for a custom quote</a>
+      <a class="btn" href="#order" data-pick="3">Customize your package</a>
     </p>
   </div>
 </section>
@@ -546,18 +715,35 @@ nav .nav-inner {
 </section>
 
 <footer>
-  <p><a href="#">Back to top</a></p>
-  <p>© 2026 Libertycreations. All Rights Reserved.</p>
+  <p>© 2026 Libertydesigns. All Rights Reserved.</p>
+  <p>Making every pixel count.</p>
 </footer>
-<button id="toTop" type="button" aria-label="Back to top">↑</button>
+<button id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 
 
 
-<dialog id="viewer">
+<dialog id="lightbox">
+  <div class="lb-head">
+    <div>
+      <small>GRAPHIC DESIGN • LIBERTY CREATIONS</small>
+      <h3 id="lb-title"></h3>
+    </div>
+    <div class="lb-actions">
   <button type="button" class="close" aria-label="Close">×</button>
-  <button type="button" class="prev" aria-label="Previous">‹</button>
-  <img src="" alt="">
-  <button type="button" class="next" aria-label="Next">›</button>
+</div>
+    </div>
+  </div>
+  <div class="lb-frame">
+    <img src="" alt="">
+    <button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lb-actions lb-foot">
+  <p id="lb-tools"></p>
+  <button type="button" class="order-similar">Order Similar →</button>
+</div>
 </dialog>
 
 <script>
@@ -659,32 +845,40 @@ const summary = () => {
   $("toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   // Picture viewer
-  const viewer = $("viewer");
-  const bigImage = viewer.querySelector("img");
-  const posters = document.querySelectorAll(".project img");
-  let index = 0;
+const viewer = $("lightbox");
+const bigImage = viewer.querySelector("img");
+const posters = document.querySelectorAll(".project img");
+let index = 0;
 
-  function show(i) {
-    index = (i + posters.length) % posters.length;
-    bigImage.src = posters[index].src;
-    bigImage.alt = posters[index].alt;
-  }
-  posters.forEach((img, i) => {
-    const open = () => { show(i); viewer.showModal(); };
-    img.tabIndex = 0;
-    img.addEventListener("click", open);
-    img.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
-  });
-  viewer.addEventListener("click", e => {
-    if (e.target.classList.contains("prev")) show(index - 1);
-    else if (e.target.classList.contains("next")) show(index + 1);
-    else if (e.target !== bigImage) viewer.close();
-  });
-  viewer.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") show(index - 1);
-    if (e.key === "ArrowRight") show(index + 1);
-  });
-  let startX = 0;
+function show(i) {
+  index = (i + posters.length) % posters.length;
+  const poster = posters[index];
+  bigImage.src = poster.src;
+  bigImage.alt = poster.alt;
+  $("lb-title").textContent = poster.closest(".project").querySelector("h3").textContent;
+  $("lb-tools").textContent = "Tool: " + (poster.dataset.tool || "Photoshop");
+}
+
+posters.forEach((img, i) => {
+  const open = () => { show(i); viewer.showModal(); };
+  img.tabIndex = 0;
+  img.addEventListener("click", open);
+  img.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+});
+
+viewer.addEventListener("click", e => {
+  if (e.target.closest(".prev")) show(index - 1);
+  else if (e.target.closest(".next")) show(index + 1);
+  else if (e.target.closest(".close") || e.target === viewer) viewer.close();
+});
+
+viewer.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(index - 1);
+  if (e.key === "ArrowRight") show(index + 1);
+});
+
+// Swipe on phones
+let startX = 0;
 bigImage.draggable = false;
 bigImage.addEventListener("pointerdown", e => {
   startX = e.clientX;
@@ -695,84 +889,17 @@ bigImage.addEventListener("pointerup", e => {
   if (Math.abs(moved) > 50) show(index + (moved < 0 ? 1 : -1));
 });
 
-// LIBERTY AI ASSISTANT
-  // The chat window works locally. AI replies require the backend endpoint below.
-  const chatToggle = $("liberty-chat-toggle");
-  const chatClose = $("liberty-chat-close");
-  const chatPanel = $("liberty-chat-panel");
-  const chatForm = $("liberty-chat-form");
-  const chatInput = $("liberty-chat-input");
-  const chatMessages = $("liberty-chat-messages");
+// Order Similar
+document.querySelector(".order-similar").addEventListener("click", () => {
+  const poster = posters[index];
+  const title = poster.closest(".project").querySelector("h3").textContent;
 
-  if (chatToggle && chatClose && chatPanel && chatForm && chatInput && chatMessages) {
-    const chatHistory = [];
-    const CHAT_API_URL = "http://localhost:3000/chat"; // Change this after deploying your backend.
-
-    chatToggle.addEventListener("click", () => {
-      const isOpen = chatPanel.classList.toggle("open");
-      chatToggle.setAttribute("aria-expanded", String(isOpen));
-      if (isOpen) chatInput.focus();
-    });
-
-    chatClose.addEventListener("click", () => {
-      chatPanel.classList.remove("open");
-      chatToggle.setAttribute("aria-expanded", "false");
-      chatToggle.focus();
-    });
-
-    function addChatMessage(message, sender) {
-      const bubble = document.createElement("div");
-      bubble.className = sender === "user" ? "liberty-user-message" : "liberty-bot-message";
-      bubble.textContent = message;
-      chatMessages.appendChild(bubble);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-      return bubble;
-    }
-
-    async function sendChatMessage(rawMessage) {
-      const message = String(rawMessage || "").trim();
-      if (!message) return;
-
-      addChatMessage(message, "user");
-      chatHistory.push({ role: "user", content: message });
-      chatInput.value = "";
-      chatInput.disabled = true;
-      const sendButton = chatForm.querySelector('button[type="submit"]');
-      if (sendButton) sendButton.disabled = true;
-      const loadingBubble = addChatMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("http://localhost:3000/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: chatHistory.slice(-12) })
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || `Server error (${response.status})`);
-        if (!data.reply) throw new Error(data.error || "The assistant returned an empty reply.");
-
-        loadingBubble.textContent = data.reply;
-        chatHistory.push({ role: "assistant", content: data.reply });
-      } catch (error) {
-        loadingBubble.textContent = "I can't connect to the AI assistant yet. Please try again later or contact Armstrong on WhatsApp.";
-        console.error("Liberty Assistant:", error);
-      } finally {
-        chatInput.disabled = false;
-        if (sendButton) sendButton.disabled = false;
-        chatInput.focus();
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-    }
-
-    chatForm.addEventListener("submit", event => {
-      event.preventDefault();
-      sendChatMessage(chatInput.value);
-    });
-
-    document.querySelectorAll(".liberty-chat-suggestions [data-question]").forEach(button => {
-      button.addEventListener("click", () => sendChatMessage(button.dataset.question));
-    });
-  }
+  viewer.close();
+  $("o-package").selectedIndex = 0;
+  updateTimeline();
+  $("o-details").value = `I would like a design similar to "${title}" (${poster.getAttribute("src")}).`;
+  $("order").scrollIntoView({ behavior: "smooth" });
+});
 </script>
 </body>
 </html>
