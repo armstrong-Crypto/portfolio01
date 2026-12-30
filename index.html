@@ -873,6 +873,17 @@ html { scroll-padding-top: 60px; }
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
+#order-form label:has(> #o-package),
+#order-form label:has(> #o-time) { grid-column: 1 / -1; }
+#qty-box h3 { font-size: 1.1rem; margin: 0; }
+#qty-length { display: block; margin-top: 12px; }
+#qty-length[hidden],
+#custom-box label.qty[hidden] { display: none; }
+@media (min-width: 1200px) {
+  .video-row { flex-wrap: wrap; justify-content: center; }
+  .video-row > div { flex: 1 1 300px; max-width: 420px; }
+  .video-row > div.reel { flex: 1 1 220px; max-width: 280px; }
+}
 </style>
 </head>
 <body>
@@ -992,7 +1003,7 @@ html { scroll-padding-top: 60px; }
       </div>
     </div>
     <p style="margin-top: 30px; text-align: center;">Need something else?
-      <a class="btn" href="#order" data-pick="3">Customize your package</a>
+      <a class="btn" href="#order" data-pick="5">Customize your package</a>
     </p>
   </div>
 </section>
@@ -1004,14 +1015,23 @@ html { scroll-padding-top: 60px; }
       <p>Share your project details and I'll be glad to start working with you.</p>
       <label>Your Name/Company/Organization *<input id="o-name" required></label>
       <label>Email or Phone Number *<input id="o-email" required placeholder="you@example.com or 0712 345 678" pattern="\s*([^@\s]+@[^@\s]+\.[^@\s]+|\+?[0-9][0-9 ]{8,15})\s*" title="Enter a valid email address or phone number"></label>
-      <label>My Package
+      <label>Choose your Package
         <select id="o-package">
-          <option>Graphic Design - KSh 1,000</option>
-          <option>Basic Video Editing - KSh 2,000</option>
-          <option>Motion Graphics Editing - From KSh 2,000</option>
-          <option>Custom Package</option>
-        </select>
+  <option data-noun="Posters">Graphic Design - KSh 1,000</option>
+  <option data-noun="Videos">Basic Video Editing - KSh 2,000</option>
+  <option data-noun="Motion Graphics">Motion Graphics Editing - From KSh 2,000</option>
+  <option data-noun="Photos">Photo Editing - Price on request</option>
+  <option data-noun="Logos">Logo Design - Price on request</option>
+  <option>Custom Package</option>
+</select>
       </label>
+      <div id="qty-box" class="wide">
+  <h3 id="qty-title">Number of Posters</h3>
+  <input id="o-qty" type="number" min="1" value="1" required aria-label="Quantity">
+  <label id="qty-length" hidden><span id="length-text">Length of each video (minutes) *</span>
+    <input id="o-qty-length" type="number" min="0.1" step="0.1">
+  </label>
+</div>
       <label>Delivery Timeline<select id="o-time"></select></label>
      <div id="custom-box" class="wide" hidden>
   <p>Build your package (enter how many you need):</p>
@@ -1019,10 +1039,11 @@ html { scroll-padding-top: 60px; }
   <label class="qty">Videos<input type="number" min="0" data-item="Videos"></label>
   <label class="qty" id="length-row">Length of each video (minutes) *<input id="o-minutes" type="number" min="0.5" step="0.5"></label>
   <label class="qty">Motion graphics<input type="number" min="0" data-item="Motion graphics"></label>
+  <label class="qty" id="motion-row" hidden>Length of each motion graphic (minutes) *<input id="o-motion-length" type="number" min="0.1" step="0.1"></label>
   <label class="qty">Logos<input type="number" min="0" data-item="Logos"></label>
   <label class="qty">Photos to edit<input type="number" min="0" data-item="Photos to edit"></label>
   <label>Anything else? Include the number
-    <input id="o-other" placeholder="e.g. 50 business cards, 2 banners">
+    <input id="o-other" placeholder="e.g. 3 thumbnails, 2 invitation cards">
   </label>
   <label>Your budget in KSh (optional)<input id="o-budget" type="number" min="0"></label>
 </div>
@@ -1067,7 +1088,6 @@ html { scroll-padding-top: 60px; }
   <button type="button" class="close" aria-label="Close">×</button>
 </div>
     </div>
-  </div>
   <div class="lb-frame">
     <img src="" alt="">
     <button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1096,52 +1116,58 @@ html { scroll-padding-top: 60px; }
   const isCustom = () => $("o-package").value === "Custom Package";
 
 function updateTimeline() {
-  $("custom-box").hidden = !isCustom();
-  const videos = Number(document.querySelector('[data-item="Videos"]').value);
-const needLength = isCustom() && videos > 0;
-$("length-row").hidden = !needLength;
-$("o-minutes").disabled = !needLength;
-$("o-minutes").required = needLength;
-  let times = [$("o-package").selectedIndex === 0 ? "2 days" : "4 days", "1 week", "2 weeks", "Flexible"];
+  const custom = isCustom();
+  const choice = $("o-package").selectedIndex;
+  const count = name => Number(document.querySelector(`[data-item="${name}"]`).value);
+  const askLength = (row, input, show) => {
+    $(row).hidden = !show;
+    $(input).disabled = !show;
+    $(input).required = show;
+  };
 
-  if (isCustom()) {
-    const posters = Number(document.querySelector('[data-item="Posters"]').value);
-    times = ["1 week", "2 weeks", "1 month", "Flexible"];
+  $("custom-box").hidden = !custom;
+  $("qty-box").hidden = custom;
+  $("o-qty").disabled = custom;
+  const noun = $("o-package").selectedOptions[0].dataset.noun || "Products";
+$("qty-title").textContent = `Number of ${noun}`;
+$("length-text").textContent = `Length of each ${choice === 2 ? "motion graphic" : "video"} (minutes) *`;
+askLength("qty-length", "o-qty-length", choice === 1 || choice === 2);
+  askLength("length-row", "o-minutes", custom && count("Videos") > 0);
+  askLength("motion-row", "o-motion-length", custom && count("Motion graphics") > 0);
 
-    if (posters > 0) {
-      const days = 2 + Math.floor((posters - 1) / 2);
-      const longer = [["1 week", 7], ["2 weeks", 14], ["1 month", 30]]
-        .filter(option => option[1] > days)
-        .map(option => option[0]);
-      times = [`${days} days`, ...longer, "Flexible"];
-    }
-  }
-
+  const posters = custom ? count("Posters") : choice === 0 ? Number($("o-qty").value) : 0;
+  const days = posters > 0 ? 2 + Math.floor((posters - 1) / 2) : custom ? 0 : 4;
+  const longer = [["1 week", 7], ["2 weeks", 14], ["1 month", 30]]
+    .filter(option => option[1] > days)
+    .map(option => option[0]);
+  const times = [...(days ? [`${days} days`] : []), ...longer, "Flexible"];
   $("o-time").replaceChildren(...times.map(c => new Option(c)));
 }
-
-$("o-package").addEventListener("change", updateTimeline);
-document.querySelector('[data-item="Posters"]').addEventListener("input", updateTimeline);
-document.querySelector('[data-item="Videos"]').addEventListener("input", updateTimeline);
-updateTimeline();
 
 document.querySelectorAll("[data-pick]").forEach(link => link.addEventListener("click", () => {
   $("o-package").selectedIndex = Number(link.dataset.pick);
   updateTimeline();
 }));
+$("o-package").addEventListener("change", updateTimeline);
+document.querySelector('[data-item="Posters"]').addEventListener("input", updateTimeline);
+document.querySelector('[data-item="Videos"]').addEventListener("input", updateTimeline);
+updateTimeline();
 const summary = () => {
-  let text = `Hello Armstrong, here is my new order that I am interested in.\nName: ${$("o-name").value}\nContact: ${$("o-email").value}\nPackage: ${$("o-package").value}\nTimeline: ${$("o-time").value}\nDetails: ${$("o-details").value}`;
+  let text = `Hello Armstrong, here is my new order that I am interested in.\n\nName: ${$("o-name").value}\nContact: ${$("o-email").value}\nPackage: ${$("o-package").value}\nTimeline: ${$("o-time").value}\nDetails: ${$("o-details").value}`;
+
   if (isCustom()) {
+    const lengths = { "Videos": $("o-minutes").value, "Motion graphics": $("o-motion-length").value };
     const items = [...document.querySelectorAll("[data-item]")]
       .filter(box => Number(box.value) > 0)
       .map(box => {
-  const length = box.dataset.item === "Videos" && $("o-minutes").value
-    ? ` (${$("o-minutes").value} min each)`
-    : "";
-  return `${box.value} x ${box.dataset.item}${length}`;
-});
+        const length = lengths[box.dataset.item];
+        return `${box.value} x ${box.dataset.item}${length ? ` (${length} min each)` : ""}`;
+      });
     if ($("o-other").value.trim()) items.push($("o-other").value.trim());
     text += `\nItems: ${items.join(", ") || "See details"}\nBudget: ${$("o-budget").value || "Not stated"}`;
+  } else {
+    text += `\n${$("qty-title").textContent}: ${$("o-qty").value}`;
+if (!$("o-qty-length").disabled) text += `\nLength of each: ${$("o-qty-length").value} minutes`;
   }
   return text;
 };
@@ -1269,6 +1295,8 @@ Object.entries(messages).forEach(([id, text]) => {
   });
   field.addEventListener("input", () => field.setCustomValidity(""));
 });
+$("o-qty").addEventListener("input", updateTimeline);
+document.querySelector('[data-item="Motion graphics"]').addEventListener("input", updateTimeline);
 
 // Check afresh each time a button in the form is clicked
 $("order-form").addEventListener("click", clearMessages, true);
