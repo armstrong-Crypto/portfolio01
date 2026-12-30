@@ -544,13 +544,294 @@ html.light #lightbox { background: #fff; color: #1c1b1f; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Use more of the space on large screens */
+@media (min-width: 1200px) {
+  .container { width: min(1600px, 90%); }
+
+  .hero-content { gap: 80px; }
+  .hero-description { max-width: 700px; font-size: 1.15rem; }
+  .hero-photo img { max-width: 440px; }
+
+  .about { gap: 100px; }
+  .about p, .service p { font-size: 1.1rem; }
+  .skills span { padding: 12px 22px; font-size: 1.05rem; }
+
+  .video-row { max-width: 100%; }
+}
+/* Wider order form on large screens */
+@media (min-width: 1200px) {
+  #order-form {
+    max-width: 1400px;
+    padding: 45px 55px;
+    gap: 24px;
+    font-size: 1.1rem;
+  }
+
+  #order-form textarea { min-height: 180px; }
+
+  #order-form button {
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+}
+/* Divisions between sections */
+section {
+  border-top: 1px solid rgba(227, 107, 140, .3);
+}
+
+/* Slightly darker band on every other section */
+#services, #packages, #contact {
+  background: rgba(0, 0, 0, .3);
+}
+
+/* Division before the videos heading */
+#videos {
+  border-top: 1px solid rgba(227, 107, 140, .3);
+  padding-top: 50px;
+}
+
+html.light #services,
+html.light #packages,
+html.light #contact {
+  background: rgba(128, 0, 32, .05);
+} 
+/* Six posters per row on computers */
+@media (min-width: 901px) {
+  .project-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .project div { padding: 10px; }
+  .project h3 { font-size: .85rem; }
+  .project p { font-size: .75rem; line-height: 1.5; }
+}
+/* Narrower, centred package cards */
+@media (min-width: 901px) {
+  .plans {
+    max-width: 1100px;
+    margin: auto;
+    gap: 24px;
+  }
+
+  #packages h2 { text-align: center; }
+}
+/* Smaller Email and WhatsApp buttons */
+.contact .btn {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+}
+/* Narrower order form */
+@media (min-width: 1200px) {
+  #order-form {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 40px;
+    gap: 18px;
+    font-size: 1rem;
+  }
+
+  #order-form textarea { min-height: 130px; }
+}
+/* Narrower, centred service cards */
+@media (min-width: 901px) {
+  .service-grid {
+    max-width: 1100px;
+    margin: auto;
+    gap: 20px;
+  }
+
+  #services h2 { text-align: center; }
+  .service { text-align: center; }
+}
+/* Wide videos use 16:9, reels use 9:16 */
+.video-row video { aspect-ratio: 16 / 9; }
+.video-row .reel video { aspect-ratio: 9 / 16; }
+
+/* Computers: all videos the same height */
+@media (min-width: 901px) {
+  .video-row {
+    display: flex;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: auto;
+  }
+  .video-row > div { flex: 1.78 1 0; min-width: 0; }
+  .video-row > div.reel { flex: 0.56 1 0; }
+}
+
+/* Phones: wide video on top, reels side by side */
+@media (max-width: 700px) {
+  .video-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-row > div:not(.reel) { grid-column: 1 / -1; }
+}
+/* Framed video cards */
+.video-row > div {
+  background: #17141a;
+  border: 1px solid #633044;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.video-row video { display: block; margin: 0; border-radius: 0; }
+.video-row h3 { padding: 12px 12px 0; }
+.video-row p { padding: 0 12px; }
+.slot-head,
+.slot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: .7rem;
+}
+.slot-head { color: #e36b8c; font-weight: bold; border-bottom: 1px solid #333038; }
+.slot-head span:last-child { background: #29232a; color: #fff; padding: 0 8px; border-radius: 4px; }
+.slot-foot { color: #bcb8bc; }
+.slot-foot button { background: none; border: 0; color: #ff8fab; font-weight: bold; cursor: pointer; }
+
+html.light .video-row > div { background: #fff; border-color: #ddd; }
+html.light .slot-foot { color: #4a474f; }
+html.light .slot-foot button { color: #800020; }
+/* Darker footer */
+footer {
+  background: #060608;
+  border-top: 1px solid rgba(227, 107, 140, .3);
+}
+
+html.light footer {
+  background: #e4dee1;
+  color: #4a474f;
+}
+/* Line up the video frames */
+@media (min-width: 901px) {
+  .video-row {
+    align-items: stretch;
+    max-width: 1300px;
+  }
+
+  .video-row > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-row video { flex-shrink: 0; }
+
+  .video-row .slot-foot { margin-top: auto; }
+
+  /* Stack the footer neatly in the narrow reel cards */
+  .video-row .reel .slot-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* Tighter spacing between sections */
+section { padding: 35px 0; }
+h2 { margin-bottom: 14px; }
+.contact .buttons { margin-top: 14px; }
+footer { padding: 16px 0; }
+#videos {
+  margin-top: 35px !important;
+  padding-top: 25px;
+}
+
+@media (max-width: 700px) {
+  section { padding: 25px 0; }
+}
+/* Smaller footer */
+footer {
+  padding: 8px 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+/* Smaller top bar */
+.nav-inner { min-height: 50px; }
+.logo { font-size: 1.05rem; }
+.nav-links { font-size: 0.8rem; }
+.nav-links .order-btn { padding: 2px 10px; }
+#theme-btn { font-size: 0.7rem; padding: 1px 7px; }
+html { scroll-padding-top: 60px; }
+#order { scroll-margin-top: 0; }
+
+@media (max-width: 700px) {
+  .nav-inner { gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .nav-links { gap: 4px 12px; }
+}
+/* Medium windows: two videos per row */
+@media (min-width: 701px) and (max-width: 1199px) {
+  .video-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .video-row .reel video {
+    width: auto;
+    max-width: 100%;
+    height: 420px;
+    margin: 0 auto;
+  }
+
+  .video-row .reel .slot-foot {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+/* Half-screen: four posters per row */
+@media (min-width: 701px) and (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .project div { padding: 8px; }
+  .project h3 { font-size: .75rem; }
+  .project p { font-size: .7rem; line-height: 1.45; }
+}
+/* Wider reel frames on large screens */
+@media (min-width: 1200px) {
+  .video-row > div { flex: 1.5 1 0; }
+  .video-row > div.reel { flex: 1 1 0; }
+
+  /* Same video height in all four cards */
+  .video-row > div video {
+    width: 100%;
+    height: 250px;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .video-row > div.reel video {
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+  }
+}
+/* No zoom cursor on posters */
+.project img { cursor: pointer; }
+/* Video cards show a pink stroke only */
+.video-row > div { transition: border-color .2s; }
+
+.video-row > div:active,
+.video-row > div.touched {
+  border-color: #e36b8c;
+}
+
+@media (hover: hover) {
+  .video-row > div:hover { border-color: #e36b8c; }
+}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="container nav-inner">
-    <a href="#" class="logo">HELLO THERE<span>.</span></a>
+    <a href="#" class="logo">LIBERTY DESIGNS<span>.</span></a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
@@ -602,10 +883,10 @@ html.light #lightbox { background: #fff; color: #1c1b1f; }
   <div class="container">
     <h2>What I Offer</h2>
     <div class="service-grid">
-      <div class="card service"><h3>🎬 Video Editing</h3><p>Engaging video edits, promotional videos, event highlights and social media content.</p></div>
-      <div class="card service"><h3>🎨 Graphic Design</h3><p>Creative posters, advertisements, promotional materials and digital graphics.</p></div>
-      <div class="card service"><h3>✦ Branding &amp; Visual Identity</h3><p>Visual identities, logo concepts and creative designs that help brands stand out.</p></div>
-      <div class="card service"><h3>📷 Photography &amp; Photo Editing</h3><p>Capturing moments and telling stories through thoughtful composition, light and editing.</p></div>
+      <div class="card service"><h3>Video Editing</h3><p>Engaging video edits, promotional videos, event highlights and social media content.</p></div>
+      <div class="card service"><h3>Graphic Design</h3><p>Creative posters, advertisements, promotional materials and digital graphics.</p></div>
+      <div class="card service"><h3>Branding &amp; Visual Identity</h3><p>Visual identities, logo concepts and creative designs that help brands stand out.</p></div>
+      <div class="card service"><h3>Photography &amp; Photo Editing</h3><p>Capturing moments and telling stories through thoughtful composition, light and editing.</p></div>
     </div>
   </div>
 </section>
@@ -622,17 +903,17 @@ html.light #lightbox { background: #fff; color: #1c1b1f; }
       <article class="card project"><img src="Dcn Thumbnail.png" alt="Thumbnail" loading="lazy"><div><h3>Thumbnails</h3><p>Eye-catching thumbnails designed to capture attention.</p></div></article>
       <article class="card project"><img src="Project 9.webp" alt="Christmas graphic designs" loading="lazy"><div><h3>Festive Creations</h3><p>Bring celebrations to life through vibrant and engaging visuals.</p></div></article>
       <article class="card project"><img src="Project 3.webp" alt="School promotion poster" loading="lazy"><div><h3>School Promotion</h3><p>A poster to promote and advertise your school.</p></div></article>
-      <article class="card project"><img src="Project 7.webp" alt="Church event poster" loading="lazy"><div><h3>Curch activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
+      <article class="card project"><img src="Missions report.webp" alt="Church event poster" loading="lazy"><div><h3>Curch activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
       <article class="card project"><img src="Thumbnail.png" alt="Event poster" loading="lazy"><div><h3>Event Poster</h3><p>Poster design for an event.</p></div></article>
       <article class="card project"><img src="Thanyou for joining us_.jpg" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
     </div>
 
     <h2 id="videos" style="margin-top: 60px;">Motion Graphics and Video Designs</h2>
     <div class="video-row">
-      <div><video src="video 1.mp4" controls playsinline preload="metadata"></video><h3>School Promotional Video</h3><p class="muted">Dynamic promotional videos that bring a school's identity, activities, and achievements to life.</p></div>
-      <div><video src="VIDEO 2.mp4" controls playsinline preload="metadata"></video><h3>Short Reels</h3><p class="muted">Short reels for advertisements.</p></div>
-      <div><video src="VIDEO 3.mp4" controls playsinline preload="metadata"></video><h3>School Reels</h3><p class="muted">Capture memorable moments, showcase school activities, and bring the learning experience to life through dynamic visual storytelling.</p></div>
-      <div><video src="Xmas motion graphics.mp4" controls playsinline preload="metadata"></video><h3>Motion Graphic</h3><p class="muted">Animated designs that bring your message to life.</p></div>
+      <div><video data-tool="After Effects and Premiere Pro" src="video 1.mp4" controls playsinline preload="metadata"></video><h3>School Promotional Video</h3><p class="muted">Dynamic promotional videos that bring a school's identity, activities, and achievements to life.</p></div>
+      <div class="reel"><video data-tool="After Effects and Premiere Pro" src="VIDEO 2.mp4" controls playsinline preload="metadata"></video><h3>Short Reels</h3><p class="muted">Short reels for advertisements.</p></div>
+      <div class="reel"><video data-tool="Premiere Pro" src="VIDEO 3.mp4" controls playsinline preload="metadata"></video><h3>School Reels</h3><p class="muted">Bring the learning experience to life through dynamic visual storytelling.</p></div>
+      <div><video data-tool="After Effects" src="Xmas motion graphics.mp4" controls playsinline preload="metadata"></video><h3>Motion Graphic</h3><p class="muted">Animated designs that bring your message to life.</p></div>
     </div>
   </div>
 </section>
@@ -694,7 +975,7 @@ html.light #lightbox { background: #fff; color: #1c1b1f; }
   <label>Your budget in KSh (optional)<input id="o-budget" type="number" min="0"></label>
 </div>
       <label class="wide">Your project description *<textarea id="o-details" rows="4" required></textarea></label>
-      <small class="wide" style="color: #bcb8bc;">🔒 We only use your name and email or phone number to contact you about your order.</small>
+      <small class="wide" style="color: #bcb8bc;">*We only use your name and email/phone number for contact about your project.</small>
       <div class="wide">
         <button type="submit">Submit Order</button>
         <button type="button" id="o-copy">Copy Order Summary</button>
@@ -706,7 +987,7 @@ html.light #lightbox { background: #fff; color: #1c1b1f; }
 <section class="contact" id="contact">
   <div class="container">
     <h2>Let's Create Something Remarkable.</h2>
-    <p class="muted">I'd love to hear from you about your project or any concerns.</p>
+    <p class="muted">I'd love to hear from you about any concerns.</p>
     <div class="buttons">
       <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;to=armstrong6703@gmail.com" target="_blank">Email Me</a>
       <a class="btn" href="https://wa.me/254742976177" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
@@ -899,6 +1180,52 @@ document.querySelector(".order-similar").addEventListener("click", () => {
   updateTimeline();
   $("o-details").value = `I would like a design similar to "${title}" (${poster.getAttribute("src")}).`;
   $("order").scrollIntoView({ behavior: "smooth" });
+});
+// Framed video cards
+document.querySelectorAll(".video-row > div").forEach((card, i) => {
+  const video = card.querySelector("video");
+
+  card.insertAdjacentHTML("afterbegin",
+    `<div class="slot-head">Project ${i + 1}</div>`);
+  card.insertAdjacentHTML("beforeend",
+    `<div class="slot-foot"><span>${(video.dataset.tool || "").includes(",") ? "Tools" : "Tool"}: ${video.dataset.tool || "Not stated"}</span><button type="button">Expand →</button></div>`);
+
+  card.querySelector(".slot-foot button").addEventListener("click", () => {
+    if (video.requestFullscreen) video.requestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    video.play();
+  });
+});
+// My own "please fill out" messages
+const messages = {
+  "o-name": "Fill out your name or company`s name",
+  "o-email": "Enter your email or phone number for ease of contact",
+  "o-details": "Describe how you want your project to be",
+  "o-minutes": "Enter the video length desired"
+};
+
+const clearMessages = () =>
+  Object.keys(messages).forEach(id => $(id).setCustomValidity(""));
+
+Object.entries(messages).forEach(([id, text]) => {
+  const field = $(id);
+  field.title = text; // shows when the cursor is over the box
+  field.addEventListener("invalid", () => {
+    field.setCustomValidity(field.validity.patternMismatch
+      ? "Please enter a valid email or phone number"
+      : text);
+  });
+  field.addEventListener("input", () => field.setCustomValidity(""));
+});
+
+// Check afresh each time a button in the form is clicked
+$("order-form").addEventListener("click", clearMessages, true);
+// Show the stroke when a video card is touched
+document.querySelectorAll(".video-row > div").forEach(card => {
+  card.addEventListener("touchstart", () => card.classList.add("touched"), { passive: true });
+  ["touchend", "touchcancel"].forEach(type =>
+    card.addEventListener(type, () =>
+      setTimeout(() => card.classList.remove("touched"), 250), { passive: true }));
 });
 </script>
 </body>
