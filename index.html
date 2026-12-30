@@ -825,6 +825,54 @@ html { scroll-padding-top: 60px; }
 @media (hover: hover) {
   .video-row > div:hover { border-color: #e36b8c; }
 }
+/* One-line menu on phones */
+@media (max-width: 700px) {
+  nav .nav-inner {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 4px;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .nav-links .order-btn,
+  .nav-links #theme-btn {
+    padding: 1px 4px;
+    font-size: 0.55rem;
+    border-radius: 4px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .nav-links { gap: 4px; font-size: 0.53rem; }
+  .nav-links .order-btn,
+  .nav-links #theme-btn { font-size: 0.5rem; padding: 1px 3px; }
+}
+/* Keep the header at the top on phones */
+@media (max-width: 700px) {
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  html { scroll-padding-top: 75px; }
+  #order { scroll-margin-top: 0; }
+}
+/* Underline the current section in the menu */
+.nav-links a.active {
+  text-decoration: underline;
+  text-decoration-color: #e36b8c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 </style>
 </head>
 <body>
@@ -896,6 +944,7 @@ html { scroll-padding-top: 60px; }
     <h2>My Project Gallery</h2>
     <div class="project-grid">
       <article class="card project"><img src="brand.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Creative designs and visual stories by Liberty Creations.</p></div></article>
+      <article class="card project"><img src="What`s on your mind.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Visualizing your Imagination.</p></div></article>
       <article class="card project"><img src="Project 1.webp" alt="School promotional poster" loading="lazy"><div><h3>School Promotional Poster</h3><p>Attract prospective learners through impactful visual storytelling.</p></div></article>
       <article class="card project"><img src="WEDDING001.webp" alt="Wedding design" loading="lazy"><div><h3>Wedding Designs</h3><p>Elegant wedding designs crafted to celebrate love and create lasting memories.</p></div></article>
       <article class="card project"><img src="Mixed by tesh sounds 1.webp" alt="Brand design" loading="lazy"><div><h3>Creative Brand Designs</h3><p>Creative brand identities designed to communicate purpose.</p></div></article>
@@ -903,8 +952,8 @@ html { scroll-padding-top: 60px; }
       <article class="card project"><img src="Dcn Thumbnail.png" alt="Thumbnail" loading="lazy"><div><h3>Thumbnails</h3><p>Eye-catching thumbnails designed to capture attention.</p></div></article>
       <article class="card project"><img src="Project 9.webp" alt="Christmas graphic designs" loading="lazy"><div><h3>Festive Creations</h3><p>Bring celebrations to life through vibrant and engaging visuals.</p></div></article>
       <article class="card project"><img src="Project 3.webp" alt="School promotion poster" loading="lazy"><div><h3>School Promotion</h3><p>A poster to promote and advertise your school.</p></div></article>
-      <article class="card project"><img src="Missions report.webp" alt="Church event poster" loading="lazy"><div><h3>Curch activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
-      <article class="card project"><img src="Thumbnail.png" alt="Event poster" loading="lazy"><div><h3>Event Poster</h3><p>Poster design for an event.</p></div></article>
+      <article class="card project"><img src="Missions report.webp" alt="Church activity poster" loading="lazy"><div><h3>Church activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
+      <article class="card project"><img src="Thumbnail.png" alt="Occasssional Design" loading="lazy"><div><h3>Ocassional design</h3><p>Designs for occassions which come by the calendar dates.</p></div></article>
       <article class="card project"><img src="Thanyou for joining us_.jpg" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
     </div>
 
@@ -914,6 +963,9 @@ html { scroll-padding-top: 60px; }
       <div class="reel"><video data-tool="After Effects and Premiere Pro" src="VIDEO 2.mp4" controls playsinline preload="metadata"></video><h3>Short Reels</h3><p class="muted">Short reels for advertisements.</p></div>
       <div class="reel"><video data-tool="Premiere Pro" src="VIDEO 3.mp4" controls playsinline preload="metadata"></video><h3>School Reels</h3><p class="muted">Bring the learning experience to life through dynamic visual storytelling.</p></div>
       <div><video data-tool="After Effects" src="Xmas motion graphics.mp4" controls playsinline preload="metadata"></video><h3>Motion Graphic</h3><p class="muted">Animated designs that bring your message to life.</p></div>
+      <div><video data-tool="After Effects and Premiere Pro" src="FOJ promo.mp4" controls playsinline preload="metadata"></video><h3>Motion Graphic video</h3><p class="muted">Promotional videos for brand identity.</p></div>
+      <div><video data-tool="After Effects and Premiere Pro" src="Fountain of Joy.mp4 " controls playsinline preload="metadata"></video><h3>Motion Graphic video</h3><p class="muted">Promotional videos for advertisements.</p></div>
+      
     </div>
   </div>
 </section>
@@ -1227,6 +1279,39 @@ document.querySelectorAll(".video-row > div").forEach(card => {
     card.addEventListener(type, () =>
       setTimeout(() => card.classList.remove("touched"), 250), { passive: true }));
 });
+// Only one video plays at a time
+const allVideos = document.querySelectorAll(".video-row video");
+
+allVideos.forEach(video => {
+  video.addEventListener("play", () => {
+    allVideos.forEach(other => {
+      if (other !== video) other.pause();
+    });
+  });
+});
+// Underline the current section
+const menuLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+
+function markSection() {
+  const line = document.querySelector("nav").offsetHeight + 120;
+  let current = null;
+
+  menuLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section && section.getBoundingClientRect().top <= line) current = link;
+  });
+
+  // At the very bottom, underline the last item (Contact)
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+    current = menuLinks[menuLinks.length - 1];
+  }
+
+  menuLinks.forEach(link => link.classList.toggle("active", link === current));
+}
+
+window.addEventListener("scroll", markSection, { passive: true });
+window.addEventListener("resize", markSection);
+markSection();
 </script>
 </body>
 </html>
