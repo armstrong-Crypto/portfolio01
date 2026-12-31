@@ -884,6 +884,48 @@ html { scroll-padding-top: 60px; }
   .video-row > div { flex: 1 1 300px; max-width: 420px; }
   .video-row > div.reel { flex: 1 1 220px; max-width: 280px; }
 }
+.has-sub { position: relative; }
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 200;
+  min-width: 120px;
+  padding: 6px 0;
+  background: #17141a;
+  border: 1px solid #633044;
+  border-radius: 8px;
+  text-align: left;
+}
+.sub-menu a { display: block; padding: 6px 12px; white-space: nowrap; }
+.has-sub.open .sub-menu { display: block; }
+@media (hover: hover) {
+  .has-sub:hover .sub-menu { display: block; }
+}
+html.light .sub-menu { background: #101014; }
+/* Light / Dark pinned to the far right */
+.nav-links li:last-child {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+/* Room so the menu doesn't run under the button */
+@media (min-width: 701px) {
+  nav .nav-inner { padding-right: 120px; }
+}
+
+/* Phones: top-right, level with the logo */
+@media (max-width: 700px) {
+  .nav-links li:last-child {
+    top: 8px;
+    right: 8px;
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -892,15 +934,21 @@ html { scroll-padding-top: 60px; }
   <div class="container nav-inner">
     <a href="#" class="logo">LIBERTY DESIGNS<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Portfolio</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#packages">Packages</a></li>
-      <li><a href="#order" class="order-btn">Order Now</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button id="theme-btn" type="button">Light / Dark</button></li>
-    </ul>
+  <li><a href="#about">About</a></li>
+  <li><a href="#services">Services</a></li>
+  <li class="has-sub">
+    <a href="#work">Portfolio ▾</a>
+    <div class="sub-menu">
+      <a href="#brand">Brand Designs</a>
+      <a href="#work">Designs Gallery</a>
+      <a href="#videos">Videos and Motion Graphics</a>
+    </div>
+  </li>
+  <li><a href="#packages">Packages</a></li>
+  <li><a href="#order" class="order-btn">Order Now</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li><button id="theme-btn" type="button">Light / Dark</button></li>
+</ul>
   </div>
 </nav>
 
@@ -950,22 +998,33 @@ html { scroll-padding-top: 60px; }
   </div>
 </section>
 
-<section id="work">
+  <section id="brand">
   <div class="container">
-    <h2>My Project Gallery</h2>
+    <h2>Brand Designs</h2>
     <div class="project-grid">
       <article class="card project"><img src="brand.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Creative designs and visual stories by Liberty Creations.</p></div></article>
       <article class="card project"><img src="What`s on your mind.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Visualizing your Imagination.</p></div></article>
+    <article class="card project"><img src="open for business.webp" alt="My own brand poster"><div><h3>My Brand</h3><p>Visualizing your Imagination.</p></div></article>
+    <article class="card project"><img src="Mixed by tesh sounds 1.webp" alt="Brand design" loading="lazy"><div><h3>Patnered Brand</h3><p>Creative brand identities designed to communicate purpose.</p></div></article>
+    <article class="card project"><img src="Merchandise Design.webp" alt="Brand design" loading="lazy"><div><h3>Merchandise Branding</h3><p>Creative brand identities designed to communicate purpose.</p></div></article>
+  </div>
+  </div>
+</section>
+<<section id="work">
+  <div class="container">
+    <h2>Designs Gallery</h2>
+    <div class="project-grid">
       <article class="card project"><img src="Project 1.webp" alt="School promotional poster" loading="lazy"><div><h3>School Promotional Poster</h3><p>Attract prospective learners through impactful visual storytelling.</p></div></article>
       <article class="card project"><img src="WEDDING001.webp" alt="Wedding design" loading="lazy"><div><h3>Wedding Designs</h3><p>Elegant wedding designs crafted to celebrate love and create lasting memories.</p></div></article>
-      <article class="card project"><img src="Mixed by tesh sounds 1.webp" alt="Brand design" loading="lazy"><div><h3>Creative Brand Designs</h3><p>Creative brand identities designed to communicate purpose.</p></div></article>
       <article class="card project"><img src="Project 2.webp" alt="Church poster designs" loading="lazy"><div><h3>Church Poster Designs</h3><p>Powerful visual designs that make church announcements and events stand out.</p></div></article>
       <article class="card project"><img src="Dcn Thumbnail.png" alt="Thumbnail" loading="lazy"><div><h3>Thumbnails</h3><p>Eye-catching thumbnails designed to capture attention.</p></div></article>
       <article class="card project"><img src="Project 9.webp" alt="Christmas graphic designs" loading="lazy"><div><h3>Festive Creations</h3><p>Bring celebrations to life through vibrant and engaging visuals.</p></div></article>
       <article class="card project"><img src="Project 3.webp" alt="School promotion poster" loading="lazy"><div><h3>School Promotion</h3><p>A poster to promote and advertise your school.</p></div></article>
       <article class="card project"><img src="Missions report.webp" alt="Church activity poster" loading="lazy"><div><h3>Church activities Poster</h3><p>Poster design for church activities (eg. Evangelism).</p></div></article>
       <article class="card project"><img src="Crossover Poster.webp" alt="Occasssional Design" loading="lazy"><div><h3>Ocassional design</h3><p>Designs for occassions which come by the calendar dates. Collaboration with a church.</p></div></article>
-      <article class="card project"><img src="Thanyou for joining us_.jpg" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
+      <article class="card project"><img src="Thanyou for joining us_.webp" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
+      <article class="card project"><img src="Phone notification.webp" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
+      <article class="card project"><img src="Giving service poster.webp" alt="Describe the photo" loading="lazy"><div><h3>Casual Designs</h3><p>Capture attention through appealing visuals and modern layouts..</p></div></article>
     </div>
 
     <h2 id="videos" style="margin-top: 60px;">Motion Graphics and Video Designs</h2>
@@ -1317,19 +1376,26 @@ allVideos.forEach(video => {
     });
   });
 });
+// Portfolio dropdown
+const sub = document.querySelector(".has-sub");
+document.addEventListener("click", e => {
+  if (e.target.closest(".has-sub > a")) sub.classList.toggle("open");
+  else sub.classList.remove("open");
+});
+
 // Underline the current section
-const menuLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const menuLinks = [...document.querySelectorAll('.nav-links > li > a[href^="#"]')];
 
 function markSection() {
   const line = document.querySelector("nav").offsetHeight + 120;
   let current = null;
 
   menuLinks.forEach(link => {
-    const section = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href");
+    const section = document.querySelector(href === "#work" ? "#brand" : href);
     if (section && section.getBoundingClientRect().top <= line) current = link;
   });
 
-  // At the very bottom, underline the last item (Contact)
   if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
     current = menuLinks[menuLinks.length - 1];
   }
@@ -1340,6 +1406,17 @@ function markSection() {
 window.addEventListener("scroll", markSection, { passive: true });
 window.addEventListener("resize", markSection);
 markSection();
+// Pause videos when they are scrolled out of view
+const videoWatcher = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    // Don't pause a video that is in full screen
+    if (entry.intersectionRatio < 0.25 && !document.fullscreenElement) {
+      entry.target.pause();
+    }
+  });
+}, { threshold: [0, 0.25] });
+
+document.querySelectorAll(".video-row video").forEach(video => videoWatcher.observe(video));
 </script>
 </body>
 </html>
